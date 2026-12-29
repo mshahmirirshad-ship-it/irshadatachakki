@@ -63,7 +63,11 @@
     var img = imageUrl(p);
     var sectionLabel = p.section_label || p.sectionLabel || "";
     var name = escapeHtml(p.name);
-    var off = p.section === "oil" || p.section === "supply" || UNAVAILABLE.indexOf(p.slug) > -1;
+    var off =
+      p.in_stock === false ||
+      p.section === "oil" ||
+      p.section === "supply" ||
+      UNAVAILABLE.indexOf(p.slug) > -1;
     var open = off
       ? '<div class="browse-card browse-card--out" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">'
       : '<a class="browse-card" href="/product/' + p.slug + '" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">';
