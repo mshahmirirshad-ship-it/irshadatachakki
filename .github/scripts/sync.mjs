@@ -27,7 +27,7 @@ if (!SUPABASE_URL || !KEY) {
 }
 
 const ROOT = process.cwd();
-const SITE = "https://irshad-ata-chakki.pages.dev";
+const SITE = "https://irshad-ata-chakki-pk.pages.dev";
 const BUCKET = "product-images";
 const IMG_BASE = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/`;
 
