@@ -31,7 +31,7 @@ const SITE = "https://irshad-ata-chakki-pk.pages.dev";
 const BUCKET = "product-images";
 const IMG_BASE = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/`;
 
-// Products the shop shows as "Not Available" (the order form is still on the page).
+// Products the shop shows as "Out Of Stock" (the order form is still on the page).
 const UNAVAILABLE = new Set([
   "shangrila-chili-sauce-bari",
   "shangrila-chili-sauce-choti",
@@ -404,7 +404,7 @@ function renderBrowsePage(html, all) {
     const nm = escLight(p.name);
     const nmLo = escAttr(p.name.toLowerCase());
     const foot = `<span class="browse-card__foot"><span class="browse-card__section">${escLight(p.sectionLabel)}</span><span class="browse-card__rate">Rs ${fmtPrice(p.price)} <span aria-hidden="true">/</span> ${unitWord(p)}</span></span>`;
-    const media = `<span class="browse-card__media">${off ? '<span class="browse-card__badge">Not Available</span>' : ""}${
+    const media = `<span class="browse-card__media">${off ? '<span class="browse-card__badge">Out Of Stock</span>' : ""}${
       img ? `<img src="${escAttr(img)}" alt="" loading="lazy" decoding="async">` : ""
     }</span>`;
     const sec = escAttr(p.section);

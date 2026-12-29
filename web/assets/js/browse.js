@@ -72,7 +72,7 @@
       ? '<div class="browse-card browse-card--out" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">'
       : '<a class="browse-card" href="/product/' + p.slug + '" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">';
     var close = off ? "</div>" : "</a>";
-    var badge = off ? '<span class="browse-card__badge">Not Available</span>' : "";
+    var badge = off ? '<span class="browse-card__badge">Out Of Stock</span>' : "";
     return (
       open +
       '<span class="browse-card__media">' + badge + '<img src="' + img + '" alt="" loading="lazy" decoding="async"></span>' +
