@@ -1027,7 +1027,7 @@
   var base = "";
   var self = document.currentScript;
   if (self && self.src) {
-    var at = self.src.indexOf("assets/js/site.js");
+    var at = self.src.indexOf("/assets/js/site.js");
     if (at > -1) base = self.src.slice(0, at);
   }
   if (!base) base = /\/product\//.test(location.pathname) ? "../" : "";
@@ -1204,7 +1204,7 @@
         '<div class="authx__panel" role="document">' +
           '<aside class="authx__aside" aria-hidden="true">' +
             '<div class="authx__brand">' +
-              '<img class="authx__mark" src="' + base + 'assets/img/logo-mark.png" alt="" width="574" height="640">' +
+              '<img class="authx__mark" src="' + base + '/assets/img/logo-mark.png" alt="" width="574" height="640">' +
               '<span class="authx__brand-text">' +
                 '<span class="authx__brand-name">Irshad Ata Chakki</span>' +
                 '<span class="authx__brand-sub">Shop register</span>' +
@@ -1217,7 +1217,7 @@
           '<div class="authx__main">' +
             '<section class="authx__sec authx__sec--head">' +
               '<div class="authx__mobile-brand">' +
-                '<img class="authx__mark" src="' + base + 'assets/img/logo-mark.png" alt="" width="574" height="640">' +
+                '<img class="authx__mark" src="' + base + '/assets/img/logo-mark.png" alt="" width="574" height="640">' +
                 '<span class="authx__brand-text">' +
                   '<span class="authx__brand-name">Irshad Ata Chakki</span>' +
                   '<span class="authx__brand-sub">Shop register</span>' +
