@@ -16,6 +16,7 @@
  * The workflow then commits the changes and deploys them to Cloudflare Pages.
  */
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
@@ -78,7 +79,10 @@ async function fetchProducts() {
     `${SUPABASE_URL}/rest/v1/products` +
     "?select=slug,name,section,section_label,price,unit,unit_short,image,in_stock,sort_order" +
     "&order=sort_order.asc,slug.asc";
-  const res = await fetch(url, { headers: { apikey: KEY, Authorization: `Bearer ${KEY}` } });
+  const res = await fetch(url, {
+    headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
+    signal: AbortSignal.timeout(30000),
+  });
   if (!res.ok) {
     throw new Error(`cannot read products from Supabase: HTTP ${res.status} ${await res.text()}`);
   }
@@ -134,33 +138,65 @@ async function writeIfChanged(relPath, content) {
   return true;
 }
 
-async function syncImages(products) {
-  const seen = new Set();
-  for (const p of products) {
-    if (!p.image || seen.has(p.image)) continue;
-    seen.add(p.image);
-    let res;
-    try {
-      res = await fetch(IMG_BASE + encodeURIComponent(p.image));
-    } catch (e) {
-      console.warn(`image ${p.image}: download failed (${e.message})`);
-      continue;
+async function syncOneImage(name) {
+  const url = IMG_BASE + encodeURIComponent(name);
+  const dest = path.join(ROOT, "images", name);
+  let old = null;
+  try {
+    old = await readFile(dest);
+  } catch {}
+
+  // Ask Supabase for the file info first. If size and md5 match the local file,
+  // the image did not change and there is no need to download it.
+  let remoteEtag = "";
+  let remoteSize = null;
+  let headOk = false;
+  try {
+    const head = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(20000) });
+    if (head.status === 405 || head.status === 501) {
+      headOk = false;
+    } else if (!head.ok) {
+      console.warn(`image ${name}: not found in Supabase storage (HTTP ${head.status})`);
+      return;
+    } else {
+      headOk = true;
+      remoteEtag = (head.headers.get("etag") || "").replace(/"/g, "").toLowerCase();
+      remoteSize = Number(head.headers.get("content-length"));
     }
-    if (!res.ok) {
-      console.warn(`image ${p.image}: not found in Supabase storage (HTTP ${res.status})`);
-      continue;
-    }
-    const buf = Buffer.from(await res.arrayBuffer());
-    const dest = path.join(ROOT, "images", p.image);
-    let old = null;
-    try {
-      old = await readFile(dest);
-    } catch {}
-    if (old && old.equals(buf)) continue;
-    await mkdir(path.dirname(dest), { recursive: true });
-    await writeFile(dest, buf);
-    console.log(`image ${old ? "updated" : "added"}: images/${p.image}`);
+  } catch (e) {
+    console.warn(`image ${name}: info request failed (${e.message})`);
   }
+  if (old && headOk) {
+    const sameSize = Number.isFinite(remoteSize) && old.length === remoteSize;
+    const sameMd5 = /^[0-9a-f]{32}$/.test(remoteEtag) && createHash("md5").update(old).digest("hex") === remoteEtag;
+    if (sameMd5 || (!/^[0-9a-f]{32}$/.test(remoteEtag) && sameSize)) return;
+  }
+
+  let res;
+  try {
+    res = await fetch(url, { signal: AbortSignal.timeout(60000) });
+  } catch (e) {
+    console.warn(`image ${name}: download failed (${e.message})`);
+    return;
+  }
+  if (!res.ok) {
+    console.warn(`image ${name}: download failed (HTTP ${res.status})`);
+    return;
+  }
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (old && old.equals(buf)) return;
+  await mkdir(path.dirname(dest), { recursive: true });
+  await writeFile(dest, buf);
+  console.log(`image ${old ? "updated" : "added"}: images/${name}`);
+}
+
+async function syncImages(products) {
+  const names = [...new Set(products.map((p) => p.image).filter(Boolean))];
+  const queue = names.slice();
+  const workers = Array.from({ length: Math.min(8, queue.length) }, async () => {
+    while (queue.length) await syncOneImage(queue.shift());
+  });
+  await Promise.all(workers);
 }
 
 function renderProductPage(p, all, donors) {
