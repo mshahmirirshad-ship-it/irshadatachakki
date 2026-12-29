@@ -199,24 +199,13 @@
   },
   {
     "slug": "bari-elachi",
-    "name": "Bari Elachi",
+    "name": "Bari Elaichi",
     "section": "saboot-masala",
     "sectionLabel": "Whole garam masala",
     "price": 10000,
     "unit": "kilogram",
     "unitShort": "kg",
     "image": "images/bari-elachi-1.webp",
-    "in_stock": true
-  },
-  {
-    "slug": "choti-elachi",
-    "name": "Choti Elachi",
-    "section": "saboot-masala",
-    "sectionLabel": "Whole garam masala",
-    "price": 20000,
-    "unit": "kilogram",
-    "unitShort": "kg",
-    "image": "images/choti-elachi-1.webp",
     "in_stock": true
   },
   {
@@ -1222,35 +1211,13 @@
   },
   {
     "slug": "saboot-soonf",
-    "name": "Saboot Soonf",
+    "name": "Saboot Saunf",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 800,
     "unit": "kilogram",
     "unitShort": "kg",
     "image": "images/saboot-soonf-1.webp",
-    "in_stock": true
-  },
-  {
-    "slug": "salan-masala",
-    "name": "Salan Masala",
-    "section": "masala",
-    "sectionLabel": "Masala",
-    "price": 1200,
-    "unit": "kilogram",
-    "unitShort": "kg",
-    "image": "images/salan-masala-1.webp",
-    "in_stock": true
-  },
-  {
-    "slug": "saunf-powder",
-    "name": "Saunf Powder",
-    "section": "masala",
-    "sectionLabel": "Masala",
-    "price": 800,
-    "unit": "kilogram",
-    "unitShort": "kg",
-    "image": "images/saunf-powder-1.webp",
     "in_stock": true
   },
   {
@@ -1266,7 +1233,7 @@
   },
   {
     "slug": "shami-kaba-masala",
-    "name": "Shami Kaba Masala",
+    "name": "Shami Kabab Masala",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 1200,
@@ -1277,7 +1244,7 @@
   },
   {
     "slug": "shangrila-chili-sauce-choti",
-    "name": "Shangrila Chili Sauce Choti",
+    "name": "Shangrila Chili Sauce Bottle",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 160,
@@ -1288,7 +1255,7 @@
   },
   {
     "slug": "shangrila-sirkah-choti",
-    "name": "Shangrila Sirkah Choti",
+    "name": "Shangrila Sirkah Bottle",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 120,
@@ -1299,7 +1266,7 @@
   },
   {
     "slug": "shangrila-soya-sauce-choti",
-    "name": "Shangrila Soya Sauce Choti",
+    "name": "Shangrila Soya Sauce Bottle",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 160,
@@ -1332,7 +1299,7 @@
   },
   {
     "slug": "sunfowlur",
-    "name": "Sunfowlur",
+    "name": "Sun Flower Seeds",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 1000,
@@ -1343,7 +1310,7 @@
   },
   {
     "slug": "tatri",
-    "name": "Tatri",
+    "name": "Taatri",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 800,
@@ -1354,7 +1321,7 @@
   },
   {
     "slug": "tika-flouver",
-    "name": "Tika Flouver",
+    "name": "Tikka Flavour",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 1000,
@@ -1365,7 +1332,7 @@
   },
   {
     "slug": "tukmalaga",
-    "name": "Tukmalaga",
+    "name": "Tukmalanga",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 1000,
@@ -1376,7 +1343,7 @@
   },
   {
     "slug": "w-karhai-masala",
-    "name": "W.Karhai Masala",
+    "name": "White Karahi Masala",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 2600,
@@ -1387,7 +1354,7 @@
   },
   {
     "slug": "zafrani-kawra",
-    "name": "Zafrani Kawra",
+    "name": "Zafrani Kewra bottle",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 120,
@@ -1508,7 +1475,7 @@
   },
   {
     "slug": "dastarkhawn-banaspati",
-    "name": "Dastarkhawn Banaspati",
+    "name": "Dastarkhwan Banaspati",
     "section": "oil",
     "sectionLabel": "Cooking oil & banaspati",
     "price": 2850,
@@ -1519,7 +1486,7 @@
   },
   {
     "slug": "dastarkhawn-cooking-oil",
-    "name": "Dastarkhawn Cooking Oil",
+    "name": "Dastarkhwan Cooking Oil",
     "section": "oil",
     "sectionLabel": "Cooking oil & banaspati",
     "price": 2850,
@@ -1530,7 +1497,7 @@
   },
   {
     "slug": "eva-cooking-oil",
-    "name": "Eva Cooking Oil",
+    "name": "EVA Cooking Oil",
     "section": "oil",
     "sectionLabel": "Cooking oil & banaspati",
     "price": 3250,
@@ -1563,7 +1530,7 @@
   },
   {
     "slug": "kisan-banspati",
-    "name": "Kisan Banspati",
+    "name": "Kisan Banaspati",
     "section": "oil",
     "sectionLabel": "Cooking oil & banaspati",
     "price": 2950,
