@@ -6322,3 +6322,8 @@ html.auth-open body {
 .faq__a a:hover {
   text-decoration-color: var(--gold-400);
 }
+
+/* Safety net: covers never block the page, even if a script fails. */
+@keyframes cover-auto-hide { to { opacity: 0; visibility: hidden; } }
+html.veil-enter .veil { animation: cover-auto-hide 300ms linear 1.6s forwards; }
+.preloader { animation: cover-auto-hide 300ms linear 6s forwards; }
