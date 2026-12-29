@@ -12,8 +12,6 @@
  *   web/product/<slug>.html    one page per product
  *   web/browse.html            static product list, chip counts and item count
  *
- * Products, images and pages that are removed from Supabase are removed from the repo too.
- *
  * It runs on a schedule and on demand from .github/workflows/sync.yml.
  * The workflow then commits the changes and deploys them to Cloudflare Pages.
  */
@@ -292,8 +290,8 @@ function renderProductPage(p, all, donorHtml) {
   );
 
   sub(
-    /(<nav class="crumbs"[\s\S]*?<a href="\.\.\/browse\.html\?sections=)[^"]*(">Browse<\/a>)/,
-    (m, a, b) => a + p.section + b,
+    /(<nav class="crumbs"[\s\S]*?<a href=")[^"]*(">Browse<\/a>)/,
+    (m, a, b) => a + `/browse?sections=${p.section}` + b,
     "crumb section",
   );
   sub(/(<span aria-current="page">)[^<]*(<\/span>)/, (m, a, b) => a + nameT + b, "crumb name");
@@ -310,7 +308,7 @@ function renderProductPage(p, all, donorHtml) {
   );
   sub(
     /(<dt>Section<\/dt>\s*<dd><a href=")[^"]*(">)[^<]*(<\/a><\/dd>)/,
-    (m, a, b, c) => `${a}../browse.html?sections=${p.section}${b}${secT}${c}`,
+    (m, a, b, c) => `${a}/browse?sections=${p.section}${b}${secT}${c}`,
     "section facts",
   );
   sub(
@@ -334,7 +332,7 @@ function renderProductPage(p, all, donorHtml) {
     .sort((a, b) => Number(isOff(a)) - Number(isOff(b)))
     .slice(0, 6);
   const relHtml = related
-    .map((x) => `          <a href="${x.slug}.html">${escText(x.name)} <span>Rs ${fmtPrice(x.price)}</span></a>`)
+    .map((x) => `          <a href="/product/${x.slug}">${escText(x.name)} <span>Rs ${fmtPrice(x.price)}</span></a>`)
     .join("\n");
   sub(
     /(<div class="product__more">\n)[\s\S]*?(\n\s*<\/div>)/,
@@ -344,8 +342,8 @@ function renderProductPage(p, all, donorHtml) {
   sub(/(<h2 id="more-title">More in )[^<]*(<\/h2>)/, (m, a, b) => a + secT + b, "more heading");
   const sectionCount = all.filter((x) => x.section === p.section).length;
   sub(
-    /(<a class="section__link" href="\.\.\/browse\.html\?sections=)[^"]*(">All )\d+( items? <span)/,
-    (m, a, b, c) => `${a}${p.section}${b}${sectionCount}${c}`,
+    /(<a class="section__link" href=")[^"]*(">All )\d+( items? <span)/,
+    (m, a, b, c) => `${a}/browse?sections=${p.section}${b}${sectionCount}${c}`,
     "more link",
   );
 
@@ -413,7 +411,7 @@ function renderBrowsePage(html, all) {
     if (off) {
       return `          <div class="browse-card browse-card--out" data-name="${nmLo}" data-section="${sec}">\n            ${media}\n            <span class="browse-card__name">${nm}</span>\n            ${foot}\n          </div>`;
     }
-    return `          <a class="browse-card" href="product/${p.slug}.html" data-name="${nmLo}" data-section="${sec}">\n            ${media}\n            <span class="browse-card__name">${nm}</span>\n            ${foot}\n          </a>`;
+    return `          <a class="browse-card" href="/product/${p.slug}" data-name="${nmLo}" data-section="${sec}">\n            ${media}\n            <span class="browse-card__name">${nm}</span>\n            ${foot}\n          </a>`;
   };
   sub(
     /(<div class="browse__grid" data-browse-grid>\n)[\s\S]*?(\n        <\/div>\n\n        <p class="browse__empty")/,

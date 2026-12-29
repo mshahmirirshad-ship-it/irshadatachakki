@@ -29,7 +29,7 @@
       '<div class="cookie-bar__inner">' +
         '<p class="cookie-bar__text">We keep a small amount of storage in your browser so the site works. We do not use advertising or tracking cookies. <a href="' +
         base +
-        'legal.html#cookies">Read the cookie policy</a>.</p>' +
+        '/legal#cookies">Read the cookie policy</a>.</p>' +
         '<div class="cookie-bar__actions">' +
           '<button class="cookie-bar__btn" type="button" data-cookie-choice="declined">Decline</button>' +
           '<button class="cookie-bar__btn cookie-bar__btn--accept" type="button" data-cookie-choice="accepted">Accept</button>' +

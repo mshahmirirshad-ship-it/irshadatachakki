@@ -66,7 +66,7 @@
     var off = p.section === "oil" || p.section === "supply" || UNAVAILABLE.indexOf(p.slug) > -1;
     var open = off
       ? '<div class="browse-card browse-card--out" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">'
-      : '<a class="browse-card" href="product/' + p.slug + '.html" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">';
+      : '<a class="browse-card" href="/product/' + p.slug + '" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">';
     var close = off ? "</div>" : "</a>";
     var badge = off ? '<span class="browse-card__badge">Not Available</span>' : "";
     return (
