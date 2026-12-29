@@ -38,15 +38,6 @@
     return String(s).toLowerCase().replace(/\s+/g, " ").trim();
   }
 
-  var UNAVAILABLE = [
-    "shangrila-chili-sauce-bari",
-    "shangrila-chili-sauce-choti",
-    "shangrila-soya-sauce-bari",
-    "shangrila-soya-sauce-choti",
-    "shangrila-sirkah-bari",
-    "shangrila-sirkah-choti",
-  ];
-
   function imageUrl(p) {
     var img = String(p.image || "");
     if (/^https?:\/\//i.test(img)) return img;
@@ -63,11 +54,7 @@
     var img = imageUrl(p);
     var sectionLabel = p.section_label || p.sectionLabel || "";
     var name = escapeHtml(p.name);
-    var off =
-      p.in_stock === false ||
-      p.section === "oil" ||
-      p.section === "supply" ||
-      UNAVAILABLE.indexOf(p.slug) > -1;
+    var off = p.in_stock === false;
     var open = off
       ? '<div class="browse-card browse-card--out" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">'
       : '<a class="browse-card" href="/product/' + p.slug + '" data-name="' + name.toLowerCase() + '" data-section="' + p.section + '">';

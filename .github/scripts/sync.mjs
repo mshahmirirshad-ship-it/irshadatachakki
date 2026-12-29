@@ -31,15 +31,7 @@ const SITE = "https://irshad-ata-chakki-pk.pages.dev";
 const BUCKET = "product-images";
 const IMG_BASE = `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/`;
 
-// Products the shop shows as "Out Of Stock" (the order form is still on the page).
-const UNAVAILABLE = new Set([
-  "shangrila-chili-sauce-bari",
-  "shangrila-chili-sauce-choti",
-  "shangrila-soya-sauce-bari",
-  "shangrila-soya-sauce-choti",
-  "shangrila-sirkah-bari",
-  "shangrila-sirkah-choti",
-]);
+// Products the shop shows as "Out Of Stock" come from the Supabase in_stock field.
 
 // One existing page is used as the layout (order form, delivery notes, qty steps)
 // for each kind of product. total() gives the first total shown before any input.
@@ -60,7 +52,7 @@ function donorFor(p) {
 }
 
 function isOff(p) {
-  return !p.in_stock || p.section === "oil" || p.section === "supply" || UNAVAILABLE.has(p.slug);
+  return !p.in_stock;
 }
 
 const escText = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
