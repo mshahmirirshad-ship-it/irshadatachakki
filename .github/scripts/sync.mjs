@@ -12,10 +12,12 @@
  *   web/product/<slug>.html    one page per product
  *   web/browse.html            static product list, chip counts and item count
  *
+ * Products, images and pages that are removed from Supabase are removed from the repo too.
+ *
  * It runs on a schedule and on demand from .github/workflows/sync.yml.
  * The workflow then commits the changes and deploys them to Cloudflare Pages.
  */
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 
@@ -199,9 +201,9 @@ async function syncImages(products) {
   await Promise.all(workers);
 }
 
-function renderProductPage(p, all, donors) {
+function renderProductPage(p, all, donorHtml) {
   const donor = donorFor(p);
-  let html = donors[donor.slug];
+  let html = donorHtml;
 
   function sub(re, repl, label) {
     let hit = false;
@@ -442,13 +444,26 @@ async function main() {
   // 2. images
   await syncImages(products);
 
-  // 3. product pages (read the layout pages before writing any page)
-  const donors = {};
-  for (const d of Object.values(DONOR)) {
-    donors[d.slug] = await readFile(path.join(ROOT, "web/product", d.slug + ".html"), "utf8");
+  // 3. product pages. Read the pages that already exist first: they are used as
+  // the layout for each kind of product, and as the list of pages to remove.
+  const pageDir = path.join(ROOT, "web/product");
+  const existingPages = {};
+  for (const f of await readdir(pageDir)) {
+    if (f.endsWith(".html")) existingPages[f.slice(0, -5)] = await readFile(path.join(pageDir, f), "utf8");
   }
   for (const p of products) {
-    const html = renderProductPage(p, products, donors);
+    const def = donorFor(p);
+    let donorHtml = existingPages[def.slug];
+    if (!donorHtml) {
+      // The layout page was removed from Supabase. Use any other page of the same kind.
+      const other = products.find((x) => x.slug !== p.slug && donorFor(x) === def && existingPages[x.slug]);
+      if (!other) {
+        console.warn(`page ${p.slug}: skipped, no layout page for section "${p.section}"`);
+        continue;
+      }
+      donorHtml = existingPages[other.slug];
+    }
+    const html = renderProductPage(p, products, donorHtml);
     await writeIfChanged(`web/product/${p.slug}.html`, html);
   }
 
@@ -456,6 +471,27 @@ async function main() {
   let browse = await readFile(path.join(ROOT, "web/browse.html"), "utf8");
   browse = renderBrowsePage(browse, products);
   await writeIfChanged("web/browse.html", browse);
+
+  // 5. remove what is gone from Supabase: off-list product pages and images
+  const slugs = new Set(products.map((p) => p.slug));
+  for (const slug of Object.keys(existingPages)) {
+    if (!slugs.has(slug)) {
+      await rm(path.join(pageDir, slug + ".html"));
+      console.log(`removed: web/product/${slug}.html`);
+    }
+  }
+  const imagesInUse = new Set(products.map((p) => p.image).filter(Boolean));
+  const imageDir = path.join(ROOT, "images");
+  let imageFiles = [];
+  try {
+    imageFiles = await readdir(imageDir);
+  } catch {}
+  for (const f of imageFiles) {
+    if (!imagesInUse.has(f)) {
+      await rm(path.join(imageDir, f));
+      console.log(`removed: images/${f}`);
+    }
+  }
 
   console.log("sync done");
 }
