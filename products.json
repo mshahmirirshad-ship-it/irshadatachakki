@@ -12,7 +12,7 @@
   },
   {
     "slug": "besun-khalis",
-    "name": "Besun Khalis",
+    "name": "Khalis Besun",
     "section": "atta",
     "sectionLabel": "Atta & flour",
     "price": 450,
@@ -67,7 +67,7 @@
   },
   {
     "slug": "gundum-ka-dalia",
-    "name": "Gundum Ka Dalia",
+    "name": "Gandum Ka Dalia",
     "section": "atta",
     "sectionLabel": "Atta & flour",
     "price": 200,
@@ -133,7 +133,7 @@
   },
   {
     "slug": "makai-atta",
-    "name": "Makai Atta",
+    "name": "Makai ka Atta",
     "section": "atta",
     "sectionLabel": "Atta & flour",
     "price": 200,
@@ -331,7 +331,7 @@
   },
   {
     "slug": "achr-ghost-masala",
-    "name": "Achr Ghost Masala",
+    "name": "Achar Ghosht Masala",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 1200,
@@ -353,7 +353,7 @@
   },
   {
     "slug": "afgani-flouver",
-    "name": "Afgani Flouver",
+    "name": "Afgani Flavour",
     "section": "masala",
     "sectionLabel": "Masala",
     "price": 1000,
@@ -1541,7 +1541,7 @@
   },
   {
     "slug": "basmati-chawal-afganipelao",
-    "name": "Basmati Chawal Afganipelao",
+    "name": "Basmati Chawal Afghani Pelao",
     "section": "chawal",
     "sectionLabel": "Rice",
     "price": 350,
@@ -1574,7 +1574,7 @@
   },
   {
     "slug": "brown-rich",
-    "name": "Brown Rich",
+    "name": "Brown Rich Rice",
     "section": "chawal",
     "sectionLabel": "Rice",
     "price": 600,
