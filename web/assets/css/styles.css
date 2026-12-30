@@ -874,6 +874,16 @@ html.is-drawer-open body {
       url("/assets/img/hero-groceries.png") center / cover no-repeat,
       #030509;
   }
+
+  /* No light rule between the hero image and the strip on wide screens.
+     The two stacked hairline borders read as a pale line over the image. */
+  .hero {
+    border-bottom-color: transparent;
+  }
+
+  .strip {
+    border-top-color: transparent;
+  }
 }
 
 .hero__sparkles {
