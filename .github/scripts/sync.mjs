@@ -4,6 +4,7 @@
  *
  * Supabase is the place where products are added and changed:
  *   table  public.products      (slug, name, section, section_label, price, unit, unit_short, image, in_stock, sort_order)
+ *   table  public.sections      (slug, label, sort_order)  categories shown on Browse
  *   bucket product-images       (files named in products.image)
  *
  * This script copies them into the repo, so GitHub always has the same data:
@@ -66,7 +67,35 @@ function fmtPrice(n) {
   return frac ? `${grouped}.${frac}` : grouped;
 }
 
-async function fetchProducts() {
+async function fetchSections() {
+  try {
+    const res = await fetch(
+      `${SUPABASE_URL}/rest/v1/sections?select=slug,label,sort_order&order=sort_order.asc,slug.asc`,
+      {
+        headers: { apikey: KEY, Authorization: `Bearer ${KEY}` },
+        signal: AbortSignal.timeout(30000),
+      },
+    );
+    if (!res.ok) return null;
+    const raw = await res.json();
+    if (!Array.isArray(raw)) return null;
+    const list = [];
+    const seen = new Set();
+    for (const r of raw) {
+      const slug = String(r.slug || "").trim();
+      if (!slug || seen.has(slug)) continue;
+      seen.add(slug);
+      list.push({ slug, label: String(r.label || slug).trim() || slug });
+    }
+    return list;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchProducts(sections) {
+  const sectionLabels = {};
+  for (const s of sections || []) sectionLabels[s.slug] = s.label;
   const url =
     `${SUPABASE_URL}/rest/v1/products` +
     "?select=slug,name,section,section_label,price,unit,unit_short,image,in_stock,sort_order" +
@@ -101,7 +130,7 @@ async function fetchProducts() {
       slug,
       name,
       section,
-      sectionLabel: String(r.section_label || section).trim(),
+      sectionLabel: sectionLabels[section] || String(r.section_label || section).trim(),
       price,
       unit: String(r.unit || "kilogram").trim(),
       unitShort: String(r.unit_short || "kg").trim(),
@@ -343,7 +372,7 @@ function renderProductPage(p, all, donorHtml) {
   return html;
 }
 
-function renderBrowsePage(html, all) {
+function renderBrowsePage(html, all, sections) {
   function sub(re, repl, label) {
     let hit = false;
     html = html.replace(re, (...args) => {
@@ -362,12 +391,19 @@ function renderBrowsePage(html, all) {
   }
   const labels = {};
   const counts = {};
+  for (const s of sections || []) labels[s.slug] = s.label;
   for (const p of all) {
     if (!labels[p.section]) labels[p.section] = p.sectionLabel;
     counts[p.section] = (counts[p.section] || 0) + 1;
   }
   const known = [...new Set(all.map((p) => p.section))];
-  const sectionOrder = [...cur.filter((s) => known.includes(s)), ...known.filter((s) => !cur.includes(s))];
+  let sectionOrder;
+  if (Array.isArray(sections)) {
+    // Sections come from the Supabase sections table, in its order and even when empty.
+    sectionOrder = [...sections.map((s) => s.slug), ...known.filter((s) => !sections.some((x) => x.slug === s))];
+  } else {
+    sectionOrder = [...cur.filter((s) => known.includes(s)), ...known.filter((s) => !cur.includes(s))];
+  }
 
   const chipLines = [
     `          <button class="browse__chip is-on" type="button" data-section="all">All <span>${all.length}</span></button>`,
@@ -414,7 +450,8 @@ function renderBrowsePage(html, all) {
 }
 
 async function main() {
-  const products = await fetchProducts();
+  const sections = await fetchSections();
+  const products = await fetchProducts(sections);
   console.log(`Supabase: ${products.length} products`);
 
   // 1. products.json
@@ -459,7 +496,7 @@ async function main() {
 
   // 4. browse page (static list, chip counts, item count)
   let browse = await readFile(path.join(ROOT, "web/browse.html"), "utf8");
-  browse = renderBrowsePage(browse, products);
+  browse = renderBrowsePage(browse, products, sections);
   await writeIfChanged("web/browse.html", browse);
 
   // 5. remove what is gone from Supabase: off-list product pages and images
