@@ -1164,29 +1164,28 @@ html.is-drawer-open body {
 
 .strip__list li {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   justify-content: center;
   min-height: 56px;
+  padding: 0 var(--s-3);
   background: var(--ink-800);
   text-align: center;
 }
 
 .strip__list a {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: center;
-  padding: 0 var(--s-3);
   color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
   transition:
-    background-color var(--dur-fast) var(--ease-out),
-    color var(--dur-fast) var(--ease-out);
+    color var(--dur-fast) var(--ease-out),
+    text-decoration-color var(--dur-fast) var(--ease-out);
 }
 
 .strip__list a:hover,
 .strip__list a:focus-visible {
-  background: var(--ink-700);
   color: var(--text);
+  text-decoration-color: var(--gold-300);
 }
 
 @media (max-width: 1100px) {
