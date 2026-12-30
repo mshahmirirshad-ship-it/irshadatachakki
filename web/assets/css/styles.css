@@ -3318,6 +3318,24 @@ html.is-preloading body {
   outline-offset: 3px;
 }
 
+/* Category card photos: full-bleed at the top of each panel */
+
+.section--ripple .card--link {
+  --card-pad-x: var(--s-5);
+  --card-pad-y: var(--s-6);
+}
+
+.card__img {
+  display: block;
+  width: calc(100% + var(--card-pad-x, var(--s-5)) * 2);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: calc(var(--card-pad-y, var(--s-6)) * -1) calc(var(--card-pad-x, var(--s-5)) * -1) 0;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
 
 /* ---- Page switch -------------------------------------------------------- */
 
@@ -4045,6 +4063,11 @@ html.is-scrolled .bar::before {
   .section--ripple .grid > .card {
     min-height: 0;
     padding: var(--s-5) var(--s-4);
+  }
+
+  .section--ripple .card--link {
+    --card-pad-x: var(--s-4);
+    --card-pad-y: var(--s-5);
   }
 
   .section--ripple .grid > .card h3 {
