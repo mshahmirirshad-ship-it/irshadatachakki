@@ -157,8 +157,14 @@
     }
 
     data.forEach(function (p) {
-      if (p.section && !labels[p.section]) {
+      if (!p.section) return;
+      if (!labels[p.section]) {
         labels[p.section] = String(p.section_label || p.sectionLabel || p.section);
+      }
+      /* A product always gets a chip, even if its section row is missing. */
+      if (!seen[p.section]) {
+        seen[p.section] = true;
+        out.push({ slug: p.section, label: labels[p.section] });
       }
     });
     return out;
