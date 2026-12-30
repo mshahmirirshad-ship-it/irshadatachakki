@@ -23,7 +23,7 @@
   },
   {
     "slug": "chawall-ka-atta",
-    "name": "Chawall Ka Atta",
+    "name": "Chawal Ka Atta",
     "section": "atta",
     "sectionLabel": "Atta & flour",
     "price": 220,
@@ -1584,17 +1584,6 @@
     "in_stock": true
   },
   {
-    "slug": "supply-cutter",
-    "name": "Cutter",
-    "section": "supply",
-    "sectionLabel": "Supply",
-    "price": 780,
-    "unit": "kilogram",
-    "unitShort": "kg",
-    "image": "images/supply-cutter-1.webp",
-    "in_stock": true
-  },
-  {
     "slug": "supply-dakni-powder",
     "name": "Dakni Powder",
     "section": "supply",
@@ -1662,7 +1651,7 @@
   },
   {
     "slug": "supply-saboot-dhania-balgaria",
-    "name": "Saboot Dhania Balgaria",
+    "name": "Bulgarian Saboot Dhania",
     "section": "supply",
     "sectionLabel": "Supply",
     "price": 650,
