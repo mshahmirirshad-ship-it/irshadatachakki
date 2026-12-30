@@ -881,7 +881,7 @@ html.is-drawer-open body {
     border-bottom-color: transparent;
   }
 
-  .strip {
+  .hero + .strip {
     border-top-color: transparent;
   }
 }
