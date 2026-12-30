@@ -861,12 +861,16 @@ html.is-drawer-open body {
     #030509;
 }
 
-/* Wide screens: add a soft dark pool in the middle, where the text sits. */
+/* Wide screens: keep a soft dark pool in the middle, where the text sits,
+   and let warm light show through at the corners and sides. */
 @media (min-width: 901px) {
   .hero {
     background:
-      radial-gradient(ellipse 68% 58% at 50% 62%, rgba(3, 5, 9, 0.78) 0%, rgba(3, 5, 9, 0.5) 55%, transparent 100%),
-      linear-gradient(180deg, rgba(3, 5, 9, 0.86) 0%, rgba(3, 5, 9, 0.62) 40%, rgba(3, 5, 9, 0.88) 100%),
+      radial-gradient(ellipse 34% 44% at 12% 24%, rgba(255, 214, 150, 0.26) 0%, rgba(255, 214, 150, 0.08) 55%, transparent 75%),
+      radial-gradient(ellipse 30% 40% at 88% 70%, rgba(255, 190, 110, 0.22) 0%, rgba(255, 190, 110, 0.07) 55%, transparent 75%),
+      radial-gradient(ellipse 26% 34% at 74% 10%, rgba(255, 226, 170, 0.16) 0%, transparent 72%),
+      radial-gradient(ellipse 64% 56% at 50% 66%, rgba(3, 5, 9, 0.74) 0%, rgba(3, 5, 9, 0.42) 55%, transparent 100%),
+      linear-gradient(180deg, rgba(3, 5, 9, 0.62) 0%, rgba(3, 5, 9, 0.34) 42%, rgba(3, 5, 9, 0.78) 100%),
       url("/assets/img/hero-groceries.png") center / cover no-repeat,
       #030509;
   }
