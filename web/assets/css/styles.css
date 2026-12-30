@@ -2968,27 +2968,7 @@ html.is-preloading body {
   }
 }
 
-/* ---- Hero particle background ------------------------------------------- */
-
-/* Lives at the bottom of the hero, under the copy. It takes no clicks and
-   its canvas is sized by the script. */
-.hero__drift {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  overflow: hidden;
-  pointer-events: none;
-  background: transparent;
-}
-
-.hero__drift-canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* Keep the hero copy above the particle layer. */
+/* Keep the hero copy above the background image. */
 .hero__grid {
   z-index: 1;
 }
