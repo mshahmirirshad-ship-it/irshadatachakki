@@ -3318,22 +3318,39 @@ html.is-preloading body {
   outline-offset: 3px;
 }
 
-/* Category card photos: full-bleed at the top of each panel */
+/* Category card photos: full-panel background behind the text */
 
 .section--ripple .card--link {
-  --card-pad-x: var(--s-5);
-  --card-pad-y: var(--s-6);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.section--ripple .card--link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 5, 0.82) 0%,
+    rgba(5, 5, 5, 0.58) 42%,
+    rgba(5, 5, 5, 0.9) 100%
+  );
 }
 
 .card__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   display: block;
-  width: calc(100% + var(--card-pad-x, var(--s-5)) * 2);
+  width: 100%;
   max-width: none;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  margin: calc(var(--card-pad-y, var(--s-6)) * -1) calc(var(--card-pad-x, var(--s-5)) * -1) 0;
+  height: 100%;
+  margin: 0;
   object-fit: cover;
-  border-bottom: 1px solid var(--line);
+  border: 0;
 }
 
 
@@ -4063,11 +4080,6 @@ html.is-scrolled .bar::before {
   .section--ripple .grid > .card {
     min-height: 0;
     padding: var(--s-5) var(--s-4);
-  }
-
-  .section--ripple .card--link {
-    --card-pad-x: var(--s-4);
-    --card-pad-y: var(--s-5);
   }
 
   .section--ripple .grid > .card h3 {
