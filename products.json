@@ -1618,7 +1618,7 @@
   },
   {
     "slug": "garam-masala-shop",
-    "name": "Garam Masala Shop",
+    "name": "Garam Masala",
     "section": "supply",
     "sectionLabel": "Supply",
     "price": 2860,
@@ -1658,17 +1658,6 @@
     "unit": "kilogram",
     "unitShort": "kg",
     "image": "images/supply-mehti-patta-1.webp",
-    "in_stock": true
-  },
-  {
-    "slug": "powder",
-    "name": "Powder",
-    "section": "supply",
-    "sectionLabel": "Supply",
-    "price": 780,
-    "unit": "kilogram",
-    "unitShort": "kg",
-    "image": "images/powder-1.webp",
     "in_stock": true
   },
   {
