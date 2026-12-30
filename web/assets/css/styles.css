@@ -1113,15 +1113,19 @@ html.is-drawer-open body {
   height: 100%;
 }
 
-/* Slate texture behind the three category panels (first section) */
+/* Slate texture behind the category panels and the shelf section */
 
-.section--slate {
+.slate-group {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background:
     linear-gradient(
       180deg,
       rgba(5, 5, 5, 0.38) 0%,
-      rgba(5, 5, 5, 0.12) 38%,
-      rgba(5, 5, 5, 0.62) 100%
+      rgba(5, 5, 5, 0.12) 22%,
+      rgba(5, 5, 5, 0.4) 55%,
+      rgba(5, 5, 5, 0.66) 100%
     ),
     linear-gradient(
       90deg,
@@ -1130,7 +1134,7 @@ html.is-drawer-open body {
       rgba(5, 5, 5, 0) 76%,
       rgba(5, 5, 5, 0.42) 100%
     ),
-    url("../img/panel-texture.webp") center 42% / cover no-repeat,
+    url("../img/panel-texture.webp") left top / cover no-repeat,
     var(--ink-900);
 }
 
@@ -3652,6 +3656,10 @@ html.is-scrolled .bar::before {
 
 .shelf-section {
   border-top: 1px solid var(--line-strong);
+}
+
+.slate-group > .section {
+  border-color: transparent;
 }
 
 /* ==========================================================================
