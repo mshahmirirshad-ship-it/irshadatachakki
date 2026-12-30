@@ -1692,3 +1692,85 @@
     });
   });
 })();
+
+/* --------------------------------------------- live catalogue counts */
+
+/* Product counts come from Supabase, so the number on the page changes as
+   soon as a product is added or removed in the products table. Browse page
+   chips and the item count are handled by browse.js. */
+(function () {
+  "use strict";
+
+  var url = "https://dnrmpdqlxvtibfzvdsfp.supabase.co";
+  var key = "sb_publishable_Eflzy6M9s0qfdyczx5Dovw_4ijPDR2O";
+  var totalEls = document.querySelectorAll("[data-catalog-total]");
+  var links = document.querySelectorAll('a.section__link[href*="/browse?sections="]');
+  if (!totalEls.length && !links.length) return;
+
+  function fetchCount(select, filter) {
+    var base =
+      url +
+      "/rest/v1/products?select=" + select +
+      (filter ? "&" + filter : "");
+    var headers = {
+      apikey: key,
+      Authorization: "Bearer " + key,
+    };
+    return fetch(base + "&limit=1", {
+      headers: {
+        apikey: key,
+        Authorization: "Bearer " + key,
+        Prefer: "count=exact",
+      },
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error("bad status");
+        var range = res.headers.get("content-range") || "";
+        var total = range.split("/").pop();
+        if (total && total !== "*" && isFinite(Number(total))) return Number(total);
+        /* No count header: read the rows and count them. */
+        return fetch(base, { headers: headers }).then(function (r2) {
+          if (!r2.ok) throw new Error("bad status");
+          return r2.json().then(function (rows) {
+            return Array.isArray(rows) ? rows.length : null;
+          });
+        });
+      });
+  }
+
+  if (totalEls.length) {
+    fetchCount("slug", "")
+      .then(function (n) {
+        if (n === null || !isFinite(n)) return;
+        totalEls.forEach(function (el) {
+          el.textContent = n + (n === 1 ? " item" : " items");
+        });
+      })
+      .catch(function () {});
+  }
+
+  if (links.length) {
+    links.forEach(function (link) {
+      var href = link.getAttribute("href") || "";
+      var match = href.match(/[?&]sections=([^&#]+)/);
+      if (!match) return;
+      var list = decodeURIComponent(match[1])
+        .split(",")
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      if (!list.length) return;
+      var filter =
+        list.length === 1
+          ? "section=eq." + encodeURIComponent(list[0])
+          : "section=in.(" + list.map(encodeURIComponent).join(",") + ")";
+      fetchCount("slug", filter)
+        .then(function (n) {
+          if (n === null || !isFinite(n)) return;
+          link.innerHTML =
+            "All " + n + (n === 1 ? " item " : " items ") +
+            '<span aria-hidden="true">&rarr;</span>';
+        })
+        .catch(function () {});
+    });
+  }
+})();

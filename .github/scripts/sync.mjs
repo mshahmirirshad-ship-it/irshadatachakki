@@ -499,6 +499,16 @@ async function main() {
   browse = renderBrowsePage(browse, products, sections);
   await writeIfChanged("web/browse.html", browse);
 
+  // 4b. home page item count (live value comes from Supabase too)
+  const indexPath = path.join(ROOT, "web/index.html");
+  let indexHtml = await readFile(indexPath, "utf8");
+  const totalText = `${products.length} ${products.length === 1 ? "item" : "items"}`;
+  indexHtml = indexHtml.replace(
+    /(<dd data-catalog-total>)[^<]*(<\/dd>)/,
+    (m, a, b) => a + totalText + b,
+  );
+  await writeIfChanged("web/index.html", indexHtml);
+
   // 5. remove what is gone from Supabase: off-list product pages and images
   const slugs = new Set(products.map((p) => p.slug));
   for (const slug of Object.keys(existingPages)) {
