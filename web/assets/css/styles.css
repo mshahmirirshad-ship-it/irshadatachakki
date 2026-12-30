@@ -1122,17 +1122,17 @@ html.is-drawer-open body {
   background:
     linear-gradient(
       180deg,
-      rgba(5, 5, 5, 0.38) 0%,
-      rgba(5, 5, 5, 0.12) 22%,
-      rgba(5, 5, 5, 0.4) 55%,
-      rgba(5, 5, 5, 0.66) 100%
+      rgba(5, 5, 5, 0.14) 0%,
+      rgba(5, 5, 5, 0) 20%,
+      rgba(5, 5, 5, 0.12) 55%,
+      rgba(5, 5, 5, 0.42) 100%
     ),
     linear-gradient(
       90deg,
-      rgba(5, 5, 5, 0.42) 0%,
-      rgba(5, 5, 5, 0) 24%,
-      rgba(5, 5, 5, 0) 76%,
-      rgba(5, 5, 5, 0.42) 100%
+      rgba(5, 5, 5, 0.3) 0%,
+      rgba(5, 5, 5, 0) 20%,
+      rgba(5, 5, 5, 0) 78%,
+      rgba(5, 5, 5, 0.38) 100%
     ),
     url("../img/panel-texture.webp") left top / cover no-repeat,
     var(--ink-900);
