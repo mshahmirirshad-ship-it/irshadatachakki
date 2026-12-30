@@ -856,17 +856,17 @@ html.is-drawer-open body {
   padding-block: clamp(104px, 8vw, 132px) var(--section);
   border-bottom: 1px solid var(--line);
   background:
-    linear-gradient(180deg, rgba(3, 5, 9, 0.8) 0%, rgba(3, 5, 9, 0.64) 42%, rgba(3, 5, 9, 0.88) 100%),
+    linear-gradient(180deg, rgba(3, 5, 9, 0.86) 0%, rgba(3, 5, 9, 0.66) 40%, rgba(3, 5, 9, 0.9) 100%),
     url("/assets/img/hero-groceries.png") center / cover no-repeat,
     #030509;
 }
 
-/* Wide screens: darken the left side, where the text sits, and let the
-   groceries show more on the right. */
+/* Wide screens: add a soft dark pool in the middle, where the text sits. */
 @media (min-width: 901px) {
   .hero {
     background:
-      linear-gradient(90deg, rgba(3, 5, 9, 0.9) 0%, rgba(3, 5, 9, 0.74) 38%, rgba(3, 5, 9, 0.5) 72%, rgba(3, 5, 9, 0.56) 100%),
+      radial-gradient(ellipse 68% 58% at 50% 62%, rgba(3, 5, 9, 0.78) 0%, rgba(3, 5, 9, 0.5) 55%, transparent 100%),
+      linear-gradient(180deg, rgba(3, 5, 9, 0.86) 0%, rgba(3, 5, 9, 0.62) 40%, rgba(3, 5, 9, 0.88) 100%),
       url("/assets/img/hero-groceries.png") center / cover no-repeat,
       #030509;
   }
@@ -2979,7 +2979,7 @@ html.is-preloading body {
   display: block;
   overflow: hidden;
   pointer-events: none;
-  background: #030509;
+  background: transparent;
 }
 
 .hero__drift-canvas {

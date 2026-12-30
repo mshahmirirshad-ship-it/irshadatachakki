@@ -204,7 +204,6 @@
       premultipliedAlpha: true
     });
     if (!gl) {
-      host.style.background = CFG.background;
       return;
     }
 
