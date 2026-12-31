@@ -3834,10 +3834,14 @@ html.is-scrolled .bar::before {
    thin base bar. Same tokens as the rest of the site.
    ========================================================================== */
 
+/* Whole footer: stone slab background, created image. */
 .site-footer {
   position: relative;
   padding-block: clamp(52px, 6vw, 80px) var(--s-5);
-  background: var(--ink-900);
+  background:
+    linear-gradient(180deg, rgba(8, 8, 8, 0.52) 0%, rgba(8, 8, 8, 0.68) 100%),
+    url("../img/footer-stone.webp") center / cover no-repeat,
+    var(--ink-900);
   border-top: 1px solid var(--line);
 }
 
@@ -3922,18 +3926,14 @@ html.is-scrolled .bar::before {
   letter-spacing: 0.01em;
 }
 
-/* Footer base bar: stone slab background, created image. */
+/* Footer base bar: plain row over the footer stone background. */
 .footer__base {
   align-items: center;
   gap: 12px 28px;
   margin-top: clamp(40px, 4.6vw, 60px);
-  padding: clamp(22px, 2.6vw, 30px) clamp(18px, 2.6vw, 32px);
-  border: 1px solid var(--gold-300);
-  background:
-    linear-gradient(180deg, rgba(8, 8, 8, 0.26) 0%, rgba(8, 8, 8, 0.38) 100%),
-    url("../img/footer-stone.webp") center / cover no-repeat,
-    var(--ink-900);
-  color: rgba(245, 241, 232, 0.95);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line-strong);
+  color: rgba(245, 241, 232, 0.92);
   font-size: var(--fs-xs);
   letter-spacing: 0.03em;
   line-height: 1.5;
