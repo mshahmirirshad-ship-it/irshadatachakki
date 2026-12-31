@@ -3734,6 +3734,8 @@ html.is-scrolled .bar::before {
 
 /* FAQ section: title row and the question list sit in the middle. */
 .faq-section {
+  position: relative;
+  padding-top: calc(var(--section) + 44px);
   background:
     linear-gradient(
       180deg,
@@ -3745,6 +3747,35 @@ html.is-scrolled .bar::before {
     url("../img/faq-texture.webp") center / cover no-repeat,
     var(--ink-900);
   border-color: transparent;
+}
+
+/* Divider between the shelf section and the FAQ section. */
+.faq-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 92%);
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(216, 192, 138, 0.9) 50%,
+    transparent
+  );
+}
+
+.faq-section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #d8c08a;
+  box-shadow: 0 0 0 4px #0b0b0b;
 }
 
 .faq-section .section__head {
