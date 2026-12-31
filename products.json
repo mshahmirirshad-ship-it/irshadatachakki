@@ -11,7 +11,7 @@
     "in_stock": true
   },
   {
-    "slug": "besun-khalis",
+    "slug": "khalis-besun",
     "name": "Khalis Besun",
     "section": "atta",
     "sectionLabel": "Atta & flour",
@@ -22,7 +22,7 @@
     "in_stock": true
   },
   {
-    "slug": "chawall-ka-atta",
+    "slug": "chawal-ka-atta",
     "name": "Chawal Ka Atta",
     "section": "atta",
     "sectionLabel": "Atta & flour",
@@ -66,7 +66,7 @@
     "in_stock": true
   },
   {
-    "slug": "gundum-ka-dalia",
+    "slug": "gandum-ka-dalia",
     "name": "Gandum Ka Dalia",
     "section": "atta",
     "sectionLabel": "Atta & flour",
@@ -132,7 +132,7 @@
     "in_stock": true
   },
   {
-    "slug": "makai-atta",
+    "slug": "makai-ka-atta",
     "name": "Makai ka Atta",
     "section": "atta",
     "sectionLabel": "Atta & flour",
@@ -198,7 +198,7 @@
     "in_stock": true
   },
   {
-    "slug": "bari-elachi",
+    "slug": "bari-elaichi",
     "name": "Bari Elaichi",
     "section": "saboot-masala",
     "sectionLabel": "Whole garam masala",
@@ -319,7 +319,7 @@
     "in_stock": true
   },
   {
-    "slug": "achr-ghost-masala",
+    "slug": "achar-ghosht-masala",
     "name": "Achar Ghosht Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -341,7 +341,7 @@
     "in_stock": true
   },
   {
-    "slug": "afgani-flouver",
+    "slug": "afgani-flavour",
     "name": "Afgani Flavour",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -352,7 +352,7 @@
     "in_stock": true
   },
   {
-    "slug": "ajino-mota",
+    "slug": "ajino-moto",
     "name": "Ajino Moto",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -374,7 +374,7 @@
     "in_stock": true
   },
   {
-    "slug": "alsi-seed",
+    "slug": "asli-seed",
     "name": "Asli Seed",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -396,7 +396,7 @@
     "in_stock": true
   },
   {
-    "slug": "alu-k-paper",
+    "slug": "aloo-ke-papad",
     "name": "Aloo Ke Papad",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -451,7 +451,7 @@
     "in_stock": true
   },
   {
-    "slug": "bread-curum",
+    "slug": "bread-crumbs",
     "name": "Bread Crumbs",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -473,7 +473,7 @@
     "in_stock": true
   },
   {
-    "slug": "bryani-sas",
+    "slug": "biryani-sauce",
     "name": "Biryani Sauce",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -484,7 +484,7 @@
     "in_stock": true
   },
   {
-    "slug": "chaia-seed",
+    "slug": "china-seeds",
     "name": "China Seeds",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -495,7 +495,7 @@
     "in_stock": true
   },
   {
-    "slug": "chana-saboot",
+    "slug": "safaid-chana",
     "name": "Safaid Chana",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -517,7 +517,7 @@
     "in_stock": true
   },
   {
-    "slug": "chat-masala-bareek",
+    "slug": "bareek-chaat-masala",
     "name": "Bareek Chaat Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -528,7 +528,7 @@
     "in_stock": true
   },
   {
-    "slug": "chat-masala-mota",
+    "slug": "mota-chaat-masala",
     "name": "Mota Chaat Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -539,7 +539,7 @@
     "in_stock": true
   },
   {
-    "slug": "chat-masala-normal",
+    "slug": "chaat-masala",
     "name": "Chaat Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -550,7 +550,7 @@
     "in_stock": true
   },
   {
-    "slug": "chat-tikka-masala",
+    "slug": "tikka-chaat-masala",
     "name": "Tikka Chaat Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -561,7 +561,7 @@
     "in_stock": true
   },
   {
-    "slug": "chawal-k-paper",
+    "slug": "chawal-ke-papad",
     "name": "Chawal Ke Papad",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -572,7 +572,7 @@
     "in_stock": true
   },
   {
-    "slug": "chekin-chat-flouver",
+    "slug": "chicken-chaat-flavour",
     "name": "Chicken Chaat Flavour",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -583,7 +583,7 @@
     "in_stock": true
   },
   {
-    "slug": "chekin-handi-masala",
+    "slug": "chicken-handi-masala",
     "name": "Chicken Handi Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -594,7 +594,7 @@
     "in_stock": true
   },
   {
-    "slug": "chekin-powder",
+    "slug": "chicken-powder",
     "name": "Chicken Powder",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -605,7 +605,7 @@
     "in_stock": true
   },
   {
-    "slug": "chekin-powder-dashi",
+    "slug": "dashi-chicken-powder",
     "name": "DASHI Chicken Powder",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -616,7 +616,7 @@
     "in_stock": true
   },
   {
-    "slug": "chota-kawra",
+    "slug": "kewra-ki-bottle",
     "name": "Kewra Ki Bottle",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -627,7 +627,7 @@
     "in_stock": true
   },
   {
-    "slug": "cutter-kali-mirchi",
+    "slug": "crushed-kali-mirchi",
     "name": "Crushed Kali Mirchi",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -638,7 +638,7 @@
     "in_stock": true
   },
   {
-    "slug": "dahi-bara-masala",
+    "slug": "dahi-baroo-ka-masala",
     "name": "Dahi Baroo ka Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -649,7 +649,7 @@
     "in_stock": true
   },
   {
-    "slug": "masala-dakni-powder",
+    "slug": "dakhni-powder",
     "name": "Dakhni Powder",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -693,7 +693,7 @@
     "in_stock": true
   },
   {
-    "slug": "garam-masala-powder",
+    "slug": "garam-masala",
     "name": "Garam Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -704,7 +704,7 @@
     "in_stock": true
   },
   {
-    "slug": "green-chili-flouver",
+    "slug": "green-chili-flavour",
     "name": "Green Chili Flavour",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -715,7 +715,7 @@
     "in_stock": true
   },
   {
-    "slug": "haldi-powder",
+    "slug": "haldi",
     "name": "Haldi",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -726,7 +726,7 @@
     "in_stock": true
   },
   {
-    "slug": "hari-mirchi-masala",
+    "slug": "hari-mirch-masala",
     "name": "Hari Mirch Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -737,7 +737,7 @@
     "in_stock": true
   },
   {
-    "slug": "imili",
+    "slug": "imli",
     "name": "Imli",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -770,7 +770,7 @@
     "in_stock": true
   },
   {
-    "slug": "kahai-masala",
+    "slug": "karhai-masala",
     "name": "Karhai Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -792,7 +792,7 @@
     "in_stock": true
   },
   {
-    "slug": "kala-till-seed",
+    "slug": "kala-till-seeds",
     "name": "Kala Till Seeds",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -814,7 +814,7 @@
     "in_stock": true
   },
   {
-    "slug": "masala-kali-mirchi-powder",
+    "slug": "kali-mirchi-powder",
     "name": "Kali Mirchi Powder",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -825,7 +825,7 @@
     "in_stock": true
   },
   {
-    "slug": "kashmiri-mirchi-powder",
+    "slug": "kashmiri-mirch-masala",
     "name": "Kashmiri Mirch Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -836,7 +836,7 @@
     "in_stock": true
   },
   {
-    "slug": "khas-khashh",
+    "slug": "khash-khash",
     "name": "Khash Khash",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -847,7 +847,7 @@
     "in_stock": true
   },
   {
-    "slug": "khatai-powder",
+    "slug": "khatai-masala",
     "name": "Khatai Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -880,7 +880,7 @@
     "in_stock": true
   },
   {
-    "slug": "korma-sas",
+    "slug": "korma-sauce",
     "name": "Korma Sauce",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -891,7 +891,7 @@
     "in_stock": true
   },
   {
-    "slug": "kowanji",
+    "slug": "kalonji",
     "name": "Kalonji",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -913,7 +913,7 @@
     "in_stock": true
   },
   {
-    "slug": "lal-kala-namak",
+    "slug": "laal-namak",
     "name": "Laal Namak",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -924,7 +924,7 @@
     "in_stock": true
   },
   {
-    "slug": "lal-mirchi-powder",
+    "slug": "laal-mirch-powder",
     "name": "Laal Mirch Powder",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -946,7 +946,7 @@
     "in_stock": true
   },
   {
-    "slug": "makroni-lbo",
+    "slug": "elbow-macaroni",
     "name": "Elbow Macaroni",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -968,7 +968,7 @@
     "in_stock": true
   },
   {
-    "slug": "mehti-dana",
+    "slug": "methi-dana",
     "name": "Methi Dana",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -979,7 +979,7 @@
     "in_stock": true
   },
   {
-    "slug": "masala-mehti-patta",
+    "slug": "methi-patta",
     "name": "Methi Patta",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1001,7 +1001,7 @@
     "in_stock": true
   },
   {
-    "slug": "nalli-paper",
+    "slug": "nalli-papad",
     "name": "Nalli Papad",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1023,7 +1023,7 @@
     "in_stock": true
   },
   {
-    "slug": "papaer-selanti",
+    "slug": "selenti-papad",
     "name": "Selenti Papad",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1067,7 +1067,7 @@
     "in_stock": true
   },
   {
-    "slug": "pipli-saboot",
+    "slug": "pipli-sabut",
     "name": "Pipli Sabut",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1089,7 +1089,7 @@
     "in_stock": true
   },
   {
-    "slug": "pop-con",
+    "slug": "pop-corn",
     "name": "Pop Corn",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1100,7 +1100,7 @@
     "in_stock": true
   },
   {
-    "slug": "pumpikseed",
+    "slug": "pumpkin-seeds",
     "name": "Pumpkin Seeds",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1111,7 +1111,7 @@
     "in_stock": true
   },
   {
-    "slug": "rai-seed",
+    "slug": "rai-seeds",
     "name": "Rai Seeds",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1122,7 +1122,7 @@
     "in_stock": true
   },
   {
-    "slug": "ring-paper",
+    "slug": "ring-papad",
     "name": "Ring Papad",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1133,7 +1133,7 @@
     "in_stock": true
   },
   {
-    "slug": "saboot-anar-dana",
+    "slug": "anar-dana",
     "name": "Anar Dana",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1155,7 +1155,7 @@
     "in_stock": true
   },
   {
-    "slug": "masala-saboot-dhania-balgaria",
+    "slug": "bulgarian-saboot-dhania",
     "name": "Bulgarian Saboot Dhania",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1199,7 +1199,7 @@
     "in_stock": true
   },
   {
-    "slug": "saboot-mirchi-lal",
+    "slug": "saboot-laal-mirchi",
     "name": "Saboot Laal mirchi",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1210,7 +1210,7 @@
     "in_stock": true
   },
   {
-    "slug": "saboot-soonf",
+    "slug": "saboot-saunf",
     "name": "Saboot Saunf",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1232,7 +1232,7 @@
     "in_stock": true
   },
   {
-    "slug": "shami-kaba-masala",
+    "slug": "shami-kabab-masala",
     "name": "Shami Kabab Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1243,7 +1243,7 @@
     "in_stock": true
   },
   {
-    "slug": "shangrila-chili-sauce-choti",
+    "slug": "shangrila-chili-sauce-bottle",
     "name": "Shangrila Chili Sauce Bottle",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1254,7 +1254,7 @@
     "in_stock": true
   },
   {
-    "slug": "shangrila-sirkah-choti",
+    "slug": "shangrila-sirkah-bottle",
     "name": "Shangrila Sirkah Bottle",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1265,7 +1265,7 @@
     "in_stock": true
   },
   {
-    "slug": "shangrila-soya-sauce-choti",
+    "slug": "shangrila-soya-sauce-bottle",
     "name": "Shangrila Soya Sauce Bottle",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1298,7 +1298,7 @@
     "in_stock": true
   },
   {
-    "slug": "sunfowlur",
+    "slug": "sun-flower-seeds",
     "name": "Sun Flower Seeds",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1309,7 +1309,7 @@
     "in_stock": true
   },
   {
-    "slug": "tatri",
+    "slug": "taatri",
     "name": "Taatri",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1320,7 +1320,7 @@
     "in_stock": true
   },
   {
-    "slug": "tika-flouver",
+    "slug": "tikka-flavour",
     "name": "Tikka Flavour",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1331,7 +1331,7 @@
     "in_stock": true
   },
   {
-    "slug": "tukmalaga",
+    "slug": "tukmalanga",
     "name": "Tukmalanga",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1342,7 +1342,7 @@
     "in_stock": true
   },
   {
-    "slug": "w-karhai-masala",
+    "slug": "white-karahi-masala",
     "name": "White Karahi Masala",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1353,7 +1353,7 @@
     "in_stock": true
   },
   {
-    "slug": "zafrani-kawra",
+    "slug": "zafrani-kewra-bottle",
     "name": "Zafrani Kewra bottle",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1364,7 +1364,7 @@
     "in_stock": true
   },
   {
-    "slug": "masala-zeera-powder",
+    "slug": "zeera-powder",
     "name": "Zeera Powder",
     "section": "masala",
     "sectionLabel": "Masala",
@@ -1375,7 +1375,7 @@
     "in_stock": true
   },
   {
-    "slug": "basmati-chawal-afganipelao",
+    "slug": "basmati-chawal-afghani-pelao",
     "name": "Basmati Chawal Afghani Pelao",
     "section": "chawal",
     "sectionLabel": "Rice",
@@ -1408,7 +1408,7 @@
     "in_stock": true
   },
   {
-    "slug": "brown-rich",
+    "slug": "brown-rich-rice",
     "name": "Brown Rich Rice",
     "section": "chawal",
     "sectionLabel": "Rice",
@@ -1474,7 +1474,7 @@
     "in_stock": true
   },
   {
-    "slug": "dastarkhawn-banaspati",
+    "slug": "dastarkhwan-banaspati",
     "name": "Dastarkhwan Banaspati",
     "section": "oil",
     "sectionLabel": "Cooking oil & banaspati",
@@ -1485,7 +1485,7 @@
     "in_stock": true
   },
   {
-    "slug": "dastarkhawn-cooking-oil",
+    "slug": "dastarkhwan-cooking-oil",
     "name": "Dastarkhwan Cooking Oil",
     "section": "oil",
     "sectionLabel": "Cooking oil & banaspati",
@@ -1529,7 +1529,7 @@
     "in_stock": true
   },
   {
-    "slug": "kisan-banspati",
+    "slug": "kisan-banaspati",
     "name": "Kisan Banaspati",
     "section": "oil",
     "sectionLabel": "Cooking oil & banaspati",
@@ -1584,7 +1584,7 @@
     "in_stock": true
   },
   {
-    "slug": "supply-dakni-powder",
+    "slug": "dakni-powder",
     "name": "Dakni Powder",
     "section": "supply",
     "sectionLabel": "Supply",
@@ -1606,7 +1606,7 @@
     "in_stock": true
   },
   {
-    "slug": "garam-masala-shop",
+    "slug": "garam-masala-supply",
     "name": "Garam Masala",
     "section": "supply",
     "sectionLabel": "Supply",
@@ -1617,7 +1617,7 @@
     "in_stock": true
   },
   {
-    "slug": "haldi",
+    "slug": "haldi-supply",
     "name": "Haldi",
     "section": "supply",
     "sectionLabel": "Supply",
@@ -1628,7 +1628,7 @@
     "in_stock": true
   },
   {
-    "slug": "supply-kali-mirchi-powder",
+    "slug": "kali-mirchi-powder-supply",
     "name": "Kali Mirchi Powder",
     "section": "supply",
     "sectionLabel": "Supply",
@@ -1639,7 +1639,7 @@
     "in_stock": true
   },
   {
-    "slug": "supply-mehti-patta",
+    "slug": "mehti-patta",
     "name": "Mehti Patta",
     "section": "supply",
     "sectionLabel": "Supply",
@@ -1650,7 +1650,7 @@
     "in_stock": true
   },
   {
-    "slug": "supply-saboot-dhania-balgaria",
+    "slug": "bulgarian-saboot-dhania-supply",
     "name": "Bulgarian Saboot Dhania",
     "section": "supply",
     "sectionLabel": "Supply",
@@ -1672,7 +1672,7 @@
     "in_stock": true
   },
   {
-    "slug": "supply-zeera-powder",
+    "slug": "zeera-powder-supply",
     "name": "Zeera Powder",
     "section": "supply",
     "sectionLabel": "Supply",
