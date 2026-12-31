@@ -109,6 +109,35 @@
     if (clear) clear.hidden = !raw;
   }
 
+  /* A chip is lit when it is the chosen section. When the page opens with a
+     group of sections (a home panel can open more than one), every chip in
+     that group is lit. */
+  function chipOn(slug) {
+    if (section !== "all") return slug === section;
+    if (group) return slug !== "all" && group.indexOf(slug) > -1;
+    return slug === "all";
+  }
+
+  function markStaticChips() {
+    if (!filters) return;
+    Array.prototype.forEach.call(filters.querySelectorAll(".browse__chip"), function (c) {
+      c.classList.toggle("is-on", chipOn(c.getAttribute("data-section")));
+    });
+  }
+
+  /* Keep the URL in step with the chosen category, so a link can be shared
+     and a reload opens the same category. */
+  function syncUrl() {
+    try {
+      var url = new URL(window.location.href);
+      if (section === "all") url.searchParams.delete("sections");
+      else url.searchParams.set("sections", section);
+      window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    } catch (e) {
+      /* old browser: the filter still works */
+    }
+  }
+
   function renderChips(sectionsList, data) {
     if (!filters) return;
     var counts = {};
@@ -116,11 +145,11 @@
       counts[p.section] = (counts[p.section] || 0) + 1;
     });
     var html =
-      '<button class="browse__chip' + (section === "all" ? " is-on" : "") +
+      '<button class="browse__chip' + (chipOn("all") ? " is-on" : "") +
       '" type="button" data-section="all">All <span>' + data.length + "</span></button>";
     sectionsList.forEach(function (s) {
       html +=
-        '<button class="browse__chip' + (section === s.slug ? " is-on" : "") +
+        '<button class="browse__chip' + (chipOn(s.slug) ? " is-on" : "") +
         '" type="button" data-section="' + escapeHtml(s.slug) + '">' +
         escapeHtml(s.label) + " <span>" + (counts[s.slug] || 0) + "</span></button>";
     });
@@ -193,10 +222,12 @@
       Array.prototype.forEach.call(filters.querySelectorAll(".browse__chip"), function (c) {
         c.classList.toggle("is-on", c === chip);
       });
+      syncUrl();
       apply();
     });
   }
 
+  markStaticChips();
   apply();
 
   var headers = { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY };
