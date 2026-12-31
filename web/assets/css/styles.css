@@ -1135,8 +1135,8 @@ html.is-drawer-open body {
       rgba(5, 5, 5, 0.30) 100%
     ),
     linear-gradient(
-      rgba(5, 5, 5, 0.45),
-      rgba(5, 5, 5, 0.45)
+      rgba(5, 5, 5, 0.30),
+      rgba(5, 5, 5, 0.30)
     ),
     url("../img/panel-texture.webp") left top / auto repeat,
     var(--ink-900);
