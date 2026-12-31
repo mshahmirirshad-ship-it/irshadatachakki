@@ -25,8 +25,8 @@ create policy "Home shelf is public" on public.home_shelf for select using (true
 
 insert into public.home_shelf (slug, detail, sort_order, is_active) values
   ('gandum-atta', 'Wheat, ground on stone for daily roti. Packed in the weight you ask for.', 1, true),
-  ('besun-khalis', 'Pure gram flour, ground fine for pakora, bhajia and kadhi.', 2, true),
+  ('khalis-besun', 'Pure gram flour, ground fine for pakora, bhajia and kadhi.', 2, true),
   ('bajra-ka-atta', 'Millet flour, milled fresh for bajra roti and cold-weather meals.', 3, true),
-  ('chawall-ka-atta', 'Rice flour, ground fine for dosa, sweets and crisp fried snacks.', 4, true),
-  ('gundum-ka-dalia', 'Cracked wheat, cut coarse for dalia and halwa.', 5, true)
+  ('chawal-ka-atta', 'Rice flour, ground fine for dosa, sweets and crisp fried snacks.', 4, true),
+  ('gandum-ka-dalia', 'Cracked wheat, cut coarse for dalia and halwa.', 5, true)
 on conflict (slug) do nothing;
