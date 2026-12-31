@@ -3733,6 +3733,20 @@ html.is-scrolled .bar::before {
 }
 
 /* FAQ section: title row and the question list sit in the middle. */
+.faq-section {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 5, 5, 0.55) 0%,
+      rgba(5, 5, 5, 0.25) 25%,
+      rgba(5, 5, 5, 0.25) 70%,
+      rgba(5, 5, 5, 0.60) 100%
+    ),
+    url("../img/faq-texture.webp") center / cover no-repeat,
+    var(--ink-900);
+  border-color: transparent;
+}
+
 .faq-section .section__head {
   justify-content: center;
   align-items: center;
