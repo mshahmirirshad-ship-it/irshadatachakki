@@ -3513,7 +3513,7 @@ html.veil-enter .veil--out::before {
    ========================================================================== */
 
 .shelf--five {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--shelf-cols, 5), minmax(0, 1fr));
   gap: var(--s-4);
 }
 
