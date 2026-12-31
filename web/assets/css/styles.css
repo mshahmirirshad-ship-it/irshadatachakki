@@ -3834,6 +3834,64 @@ html.is-scrolled .bar::before {
    thin base bar. Same tokens as the rest of the site.
    ========================================================================== */
 
+/* Scroll divider: band between the FAQ section and the footer. */
+.scroll-divider {
+  --p: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(64px, 7vw, 96px);
+  overflow: hidden;
+  background:
+    radial-gradient(55% 150% at 50% 50%, rgba(220, 190, 132, calc(0.14 * var(--p))) 0%, transparent 70%),
+    var(--ink-900);
+}
+
+.scroll-divider__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(760px, 86%);
+}
+
+.scroll-divider__line {
+  flex: 1;
+  height: 1px;
+  transform: scaleX(var(--p));
+  transition: transform 0.1s linear;
+}
+
+.scroll-divider__line--l {
+  transform-origin: right center;
+  background: linear-gradient(90deg, transparent, rgba(216, 192, 138, 0.9));
+}
+
+.scroll-divider__line--r {
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(216, 192, 138, 0.9), transparent);
+}
+
+.scroll-divider__gem {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: #d8c08a;
+  opacity: calc(0.2 + 0.8 * var(--p));
+  transform: rotate(calc(45deg + (1 - var(--p)) * 180deg));
+  box-shadow: 0 0 calc(10px * var(--p)) rgba(216, 192, 138, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-divider {
+    --p: 1 !important;
+  }
+
+  .scroll-divider__line {
+    transform: none;
+  }
+}
+
 /* Whole footer: stone slab background, created image. */
 .site-footer {
   position: relative;
